@@ -18,11 +18,22 @@ button.addEventListener("click", function () {
         return;
     }
 
-    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word)
+
         .then(function (response) {
 
             if (!response.ok) {
-                throw new Error("Word not found");
+
+                document.body.style.backgroundColor = "blue";
+
+                document.getElementById("word").textContent = "";
+                document.getElementById("partOfSpeech").textContent = "";
+                document.getElementById("meaning").textContent = "Word not found.";
+                document.getElementById("meaning").style.color = "red";
+                document.getElementById("example").textContent = "";
+                document.getElementById("synonyms").textContent = "";
+
+                return;
             }
 
             return response.json();
@@ -31,9 +42,13 @@ button.addEventListener("click", function () {
 
         .then(function (data) {
 
+            if (!data) {
+                return;
+            }
+
             console.log(data);
 
-            document.body.style.backgroundColor = "#eef7ff";
+            document.body.style.backgroundColor = "lightblue";
 
             document.getElementById("word").style.color = "royalblue";
             document.getElementById("meaning").style.color = "black";
@@ -75,12 +90,11 @@ button.addEventListener("click", function () {
 
             console.log(error);
 
-            document.body.style.backgroundColor = "blue";
+            document.body.style.backgroundColor = "lightblue";
 
             document.getElementById("word").textContent = "";
             document.getElementById("partOfSpeech").textContent = "";
-            document.getElementById("meaning").textContent =
-                "Word not found or API request failed.";
+            document.getElementById("meaning").textContent = "API request failed.";
             document.getElementById("meaning").style.color = "red";
             document.getElementById("example").textContent = "";
             document.getElementById("synonyms").textContent = "";
