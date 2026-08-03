@@ -13,7 +13,7 @@ button.addEventListener("click", function () {
         document.getElementById("example").textContent = "";
         document.getElementById("synonyms").textContent = "";
 
-        document.body.style.backgroundColor = "#f5f5f5";
+        document.body.style.backgroundColor = "#2b6077";
 
         return;
     }
@@ -75,7 +75,7 @@ button.addEventListener("click", function () {
 
             console.log(error);
 
-            document.body.style.backgroundColor = "#ffe6e6";
+            document.body.style.backgroundColor = "blue";
 
             document.getElementById("word").textContent = "";
             document.getElementById("partOfSpeech").textContent = "";
